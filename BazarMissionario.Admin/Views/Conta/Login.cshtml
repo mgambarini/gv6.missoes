@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Login";
+    var returnUrl = ViewBag.ReturnUrl as string;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <h1 class="h4 fw-semibold mb-3">Acesso Administrativo</h1>
+
+        <form method="post" asp-action="Login" asp-controller="Conta">
+            @Html.AntiForgeryToken()
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2" role="alert">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+            <div class="mb-3">
+                <label class="form-label">Usuário</label>
+                <input name="usuario" class="form-control" autocomplete="username" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Senha</label>
+                <input name="senha" type="password" class="form-control" autocomplete="current-password" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+    </div>
+</div>

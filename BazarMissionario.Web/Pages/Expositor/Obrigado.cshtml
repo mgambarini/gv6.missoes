@@ -1,0 +1,16 @@
+@page
+@model BazarMissionario.Web.Pages.Expositor.ObrigadoModel
+@{
+    ViewData["Title"] = "Cadastro recebido";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="h3 fw-semibold">Cadastro recebido</h1>
+        <p class="mb-3">
+            Obrigado, <span class="fw-semibold">@Model.Nome</span>. Recebemos seu cadastro e a equipe entrará em contato.
+        </p>
+        <a class="btn btn-primary" asp-page="/Index">Voltar para o início</a>
+        <a class="btn btn-outline-secondary ms-2" asp-page="/Suporte">Suporte</a>
+    </div>
+</div>

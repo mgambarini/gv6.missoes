@@ -1,0 +1,109 @@
+@model BazarMissionario.Shared.Models.Expositor
+@{
+    ViewData["Title"] = "Novo Expositor";
+}
+
+<div class="d-flex align-items-center mb-3 gap-2">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0"><i class="bi bi-person-plus me-2"></i>Novo Expositor</h4>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label asp-for="Nome" class="form-label"></label>
+                    <input asp-for="Nome" class="form-control" placeholder="Nome completo" />
+                    <span asp-validation-for="Nome" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="CnpjCpf" class="form-label"></label>
+                    <input asp-for="CnpjCpf" class="form-control" maxlength="18" placeholder="CPF/CNPJ (opcional)" />
+                    <span asp-validation-for="CnpjCpf" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="WhatsApp" class="form-label"></label>
+                    <input asp-for="WhatsApp" class="form-control" placeholder="(00) 00000-0000" />
+                    <span asp-validation-for="WhatsApp" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" placeholder="email@exemplo.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="TipoProduto" class="form-label"></label>
+                    <input asp-for="TipoProduto" class="form-control" placeholder="Ex.: artesanato, roupas..." />
+                    <span asp-validation-for="TipoProduto" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="PercentualContribuicao" class="form-label"></label>
+                    <input asp-for="PercentualContribuicao" class="form-control" type="number" min="0" max="100" />
+                    <span asp-validation-for="PercentualContribuicao" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="TipoExpositorId" class="form-label"></label>
+                    <select asp-for="TipoExpositorId" asp-items="ViewBag.TipoExpositorId" class="form-select">
+                        <option value="">Selecione...</option>
+                    </select>
+                    <span asp-validation-for="TipoExpositorId" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Responsavel" class="form-label"></label>
+                    <input asp-for="Responsavel" class="form-control" placeholder="Responsável (opcional)" />
+                    <span asp-validation-for="Responsavel" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Telefone" class="form-label"></label>
+                    <input asp-for="Telefone" class="form-control" placeholder="Telefone (opcional)" />
+                    <span asp-validation-for="Telefone" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="Endereco" class="form-label"></label>
+                    <input asp-for="Endereco" class="form-control" placeholder="Rua, número, bairro, cidade/UF" />
+                    <span asp-validation-for="Endereco" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-check form-switch mt-1">
+                        <input asp-for="Ativo" class="form-check-input" type="checkbox" role="switch" />
+                        <label asp-for="Ativo" class="form-check-label">Expositor ativo</label>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Observacoes" class="form-label"></label>
+                    <textarea asp-for="Observacoes" class="form-control" rows="3" placeholder="Informações adicionais..."></textarea>
+                    <span asp-validation-for="Observacoes" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <hr class="my-3" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-floppy me-1"></i>Salvar
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

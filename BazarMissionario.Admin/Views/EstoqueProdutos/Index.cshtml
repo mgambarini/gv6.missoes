@@ -1,0 +1,121 @@
+@model BazarMissionario.Admin.Models.EstoqueCompraViewModel
+@{
+    ViewData["Title"] = "Estoque de Produtos";
+    var lista = ViewBag.Lista as IEnumerable<BazarMissionario.Shared.Models.EstoqueProduto> ?? Enumerable.Empty<BazarMissionario.Shared.Models.EstoqueProduto>();
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-boxes me-2"></i>Cadastro de Estoque - Produtos</h4>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" asp-action="Salvar" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de Produto</label>
+                        <select class="form-select" asp-for="TipoProdutoId" asp-items="ViewBag.TiposProduto">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span class="text-danger small" asp-validation-for="TipoProdutoId"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Produto</label>
+                        <input class="form-control" asp-for="Nome" placeholder="Ex.: Guaraná" />
+                        <span class="text-danger small" asp-validation-for="Nome"></span>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">Estoque atual</label>
+                        <input class="form-control" value="@Model.EstoqueAtual" disabled />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">Qtd comprada</label>
+                        <input class="form-control" asp-for="QuantidadeCompra" type="number" min="0" />
+                        <span class="text-danger small" asp-validation-for="QuantidadeCompra"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Data da compra</label>
+                        <input class="form-control" asp-for="DataCompra" type="date" />
+                        <span class="text-danger small" asp-validation-for="DataCompra"></span>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">Vlr Custo</label>
+                        <input class="form-control" asp-for="ValorCusto" type="number" min="0" step="0.01" />
+                        <span class="text-danger small" asp-validation-for="ValorCusto"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Vlr Venda</label>
+                        <input class="form-control" asp-for="ValorVenda" type="number" min="0" step="0.01" />
+                        <span class="text-danger small" asp-validation-for="ValorVenda"></span>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="Ativo">
+                            <label class="form-check-label">Ativo</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                        <a class="btn btn-outline-secondary" asp-action="Index">Limpar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="fw-semibold mb-2">Itens em estoque</div>
+                @if (!lista.Any())
+                {
+                    <div class="text-muted">Nenhum item cadastrado.</div>
+                }
+                else
+                {
+                    <div class="list-group">
+                        @foreach (var item in lista)
+                        {
+                            <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start"
+                               asp-action="Index" asp-route-id="@item.Id">
+                                <div class="me-2">
+                                    <div class="fw-semibold">@item.Nome</div>
+                                    <div class="small text-muted">@item.TipoProduto?.Descricao</div>
+                                    <div class="small">Qtd: @item.Quantidade</div>
+                                    <div class="small text-muted">Compra: @item.DataCompra.ToString("dd/MM/yyyy")</div>
+                                </div>
+                                <div class="text-end small">
+                                    <div>Venda: @item.ValorVenda.ToString("C")</div>
+                                    <div class="text-muted">Custo: @item.ValorCusto.ToString("C")</div>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <form method="post" asp-action="Excluir">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@(Model.Id ?? 0)" />
+                    <button type="submit" class="btn btn-outline-danger" @((Model.Id ?? 0) == 0 ? "disabled" : null)>Excluir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

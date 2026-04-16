@@ -1,0 +1,103 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.bazar-cards {
+  position: relative;
+}
+
+.bazar-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bazar-card:hover {
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.12);
+}
+
+.bazar-card--history {
+  padding: 22px;
+}
+
+.bazar-card--cta {
+  padding: 18px;
+}
+
+@media (min-width: 992px) {
+  .bazar-cards {
+    padding-right: 460px;
+    padding-bottom: 40px;
+  }
+
+  .bazar-card--history {
+    padding: 26px;
+  }
+
+  .bazar-card--cta {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 420px;
+    transform: translateY(-35%);
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.08), rgba(102, 16, 242, 0.08)), rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 2;
+  }
+
+  .bazar-card--cta:hover {
+    transform: translateY(-35%) translateY(-2px);
+  }
+}
+
+.btn-bazar {
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+
+.btn-bazar-primary {
+  color: #fff;
+  border: 0;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+.btn-bazar-primary:hover,
+.btn-bazar-primary:focus {
+  color: #fff;
+  filter: brightness(1.05);
+}
+
+.btn-bazar-outline {
+  color: #334155;
+  border: 1px solid rgba(51, 65, 85, 0.28);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.btn-bazar-outline:hover,
+.btn-bazar-outline:focus {
+  color: #0f172a;
+  border-color: rgba(13, 110, 253, 0.55);
+  background: rgba(13, 110, 253, 0.06);
+}

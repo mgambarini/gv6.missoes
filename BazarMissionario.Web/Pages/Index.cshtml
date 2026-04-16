@@ -1,0 +1,83 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div id="carouselBazar" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselBazar" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
+                <button type="button" data-bs-target="#carouselBazar" data-bs-slide-to="1" aria-label="Foto 2"></button>
+                <button type="button" data-bs-target="#carouselBazar" data-bs-slide-to="2" aria-label="Foto 3"></button>
+                <button type="button" data-bs-target="#carouselBazar" data-bs-slide-to="3" aria-label="Foto 4"></button>
+            </div>
+            <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                    <img src="https://picsum.photos/seed/bazar1/1200/500" class="d-block w-100" alt="Foto do bazar 1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-semibold">Bazar Missionário</h5>
+                        <p>Um espaço de comunhão, propósito e cuidado.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/bazar2/1200/500" class="d-block w-100" alt="Foto do bazar 2">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-semibold">Expositores</h5>
+                        <p>Produtos e talentos abençoados para servir.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/bazar3/1200/500" class="d-block w-100" alt="Foto do bazar 3">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-semibold">Missões</h5>
+                        <p>Cada contribuição faz parte de algo maior.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/seed/bazar4/1200/500" class="d-block w-100" alt="Foto do bazar 4">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-semibold">Comunidade</h5>
+                        <p>Bem-vindo(a) para participar com a gente.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselBazar" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselBazar" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<section class="bazar-cards mt-2" id="historia" aria-label="História e cadastro">
+    <div class="bazar-card bazar-card--history">
+        <h2 class="h4 fw-semibold mb-3">História do Bazar</h2>
+        <p class="mb-3">
+            O Bazar Missionário nasceu com o objetivo de unir a igreja em um propósito: servir pessoas, apoiar missões e
+            criar um ambiente onde talentos e trabalhos possam abençoar a comunidade.
+        </p>
+        <p class="mb-0">
+            Nesta primeira etapa, você pode se cadastrar como expositor(a). Em breve teremos também gestão completa de produtos,
+            eventos e relatórios.
+        </p>
+    </div>
+
+    <div class="bazar-card bazar-card--cta">
+        <div class="d-flex align-items-start justify-content-between gap-3">
+            <div>
+                <h3 class="h5 fw-semibold mb-2">Quero expor no bazar</h3>
+                <p class="mb-0 text-muted">Faça seu cadastro e a equipe entra em contato com as orientações.</p>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-bazar btn-bazar-primary" asp-page="/Expositor/Cadastro">Cadastro de Expositor</a>
+            <a class="btn btn-bazar btn-bazar-outline" asp-page="/Suporte">Suporte</a>
+        </div>
+    </div>
+</section>

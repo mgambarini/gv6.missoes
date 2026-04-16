@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Programação Missões</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BazarMissionario.Admin.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
+                    <img class="brand-logo" src="~/img/logo.webp" alt="Logo" />
+                    Admin Missões
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Início</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Tabelas
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Produtos" asp-action="Index">Produtos</a></li>
+                                    <li><a class="dropdown-item" asp-controller="TipoExpositor" asp-action="Index">Tipo de Expositor</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li class="dropdown-item dropdown">
+                                        <a class="dropdown-toggle text-dark text-decoration-none d-block w-100" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Eventos
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-submenu">
+                                            <li><a class="dropdown-item" asp-controller="TipoEvento" asp-action="Index">Tipo de Evento</a></li>
+                                            <li><a class="dropdown-item" asp-controller="Eventos" asp-action="Index">Cadastro</a></li>
+                                        </ul>
+                                   </li>
+
+
+                                    <li><a class="dropdown-item" asp-controller="EstoqueProdutos" asp-action="Index">Estoque de Produtos</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Cadastro
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Expositores" asp-action="Index">Expositores</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Campanha" asp-action="Index">Campanha</a>
+                                    </li>
+                                   
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Financeiro
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Financeiro" asp-action="Expositores">Expositor</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Financeiro" asp-action="Produtos">Produtos</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Vendas" asp-action="Index">Vendas (Caixa)</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Utilitário
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item disabled" href="#" tabindex="-1" aria-disabled="true">Configurações (em breve)</a></li>
+                                    <li><a class="dropdown-item disabled" href="#" tabindex="-1" aria-disabled="true">Usuários (em breve)</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <form class="d-flex" method="post" asp-controller="Conta" asp-action="Sair">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Sair</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="d-flex ms-auto">
+                            <a class="btn btn-primary btn-sm" asp-controller="Conta" asp-action="Login">Entrar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - Admin Bazar
+        </div>
+    </footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

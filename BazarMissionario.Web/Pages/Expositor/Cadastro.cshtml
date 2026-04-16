@@ -1,0 +1,86 @@
+@page
+@model BazarMissionario.Web.Pages.Expositor.CadastroModel
+@{
+    ViewData["Title"] = "Cadastro de Expositor";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="h3 fw-semibold">Cadastro de Expositor</h1>
+        <p class="text-muted mb-4">Preencha os dados abaixo para participar do Bazar Missionário.</p>
+
+        <form method="post" class="row g-3">
+            <div class="col-12">
+                <label asp-for="Input.Nome" class="form-label"></label>
+                <input asp-for="Input.Nome" class="form-control" />
+                <span asp-validation-for="Input.Nome" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Input.CPF" class="form-label"></label>
+                <input asp-for="Input.CPF" class="form-control" />
+                <span asp-validation-for="Input.CPF" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.WhatsApp" class="form-label"></label>
+                <input asp-for="Input.WhatsApp" class="form-control" />
+                <span asp-validation-for="Input.WhatsApp" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Input.ChavePix" class="form-label"></label>
+                <input asp-for="Input.ChavePix" class="form-control" />
+                <span asp-validation-for="Input.ChavePix" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Input.TipoProduto" class="form-label"></label>
+                <input asp-for="Input.TipoProduto" class="form-control" />
+                <span asp-validation-for="Input.TipoProduto" class="text-danger"></span>
+                <div class="form-text">Ex.: artesanato, roupas, doces, etc.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Input.PercentualContribuicao" class="form-label"></label>
+                <select asp-for="Input.PercentualContribuicao" class="form-select">
+                    <option value="35">35%</option>
+                    <option value="40">40%</option>
+                    <option value="45">45%</option>
+                    <option value="50">50%</option>
+                    <option value="100">100%</option>
+                </select>
+                <span asp-validation-for="Input.PercentualContribuicao" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Input.Observacoes" class="form-label"></label>
+                <textarea asp-for="Input.Observacoes" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.Observacoes" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Enviar cadastro</button>
+                <a class="btn btn-outline-secondary ms-2" asp-page="/Index">Voltar</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 fw-semibold">Dúvidas?</h2>
+                <p class="mb-3">Fale com a equipe pelo WhatsApp.</p>
+                <a class="btn btn-success w-100" href="https://wa.me/5599999999999?text=Ol%C3%A1!%20Tenho%20d%C3%BAvidas%20sobre%20o%20cadastro%20de%20expositor%20no%20Bazar%20Mission%C3%A1rio." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

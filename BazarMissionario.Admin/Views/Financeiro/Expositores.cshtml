@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Financeiro - Expositor";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-cash-coin me-2"></i>Financeiro - Expositor</h4>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-7">
+                <label class="form-label form-label-sm">Buscar expositor</label>
+                <input class="form-control form-control-sm" name="busca" value="@ViewBag.Busca" placeholder="Nome..." />
+            </div>
+            <div class="col-md-5 d-flex gap-2">
+                <button type="submit" class="btn btn-secondary btn-sm w-100">
+                    <i class="bi bi-search me-1"></i>Buscar
+                </button>
+                <a class="btn btn-outline-secondary btn-sm w-100" asp-controller="Financeiro" asp-action="Expositores">Limpar</a>
+            </div>
+        </form>
+
+        <hr class="my-3" />
+
+        <form method="post" asp-action="ConsultarExpositor">
+            @Html.AntiForgeryToken()
+            <div class="row g-2 align-items-end">
+                <div class="col-md-9">
+                    <label class="form-label">Expositor</label>
+                    <select class="form-select" name="expositorId" asp-items="ViewBag.Expositores">
+                        <option value="">Selecione...</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        Consultar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

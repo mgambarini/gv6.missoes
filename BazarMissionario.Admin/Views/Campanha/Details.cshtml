@@ -1,0 +1,85 @@
+@model BazarMissionario.Shared.Models.Campanha
+
+@{
+    ViewData["Title"] = "Configurar Campanha: " + Model.Nome;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">@ViewData["Title"]</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">Voltar para lista</a>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Adicionar Produto Liberado</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="AddProduto" method="post">
+                    <input type="hidden" name="campanhaId" value="@Model.Id" />
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Produto do Estoque</label>
+                        <select name="estoqueProdutoId" class="form-select" asp-items="ViewBag.ProdutosDisponiveis" required>
+                            <option value="">-- Selecione o Produto --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Quantidade Liberada</label>
+                        <input type="number" name="quantidadeLiberada" class="form-control" min="1" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Adicionar à Campanha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Produtos da Campanha</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Produto</th>
+                            <th class="text-center">Qtd. Liberada</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Produtos)
+                        {
+                            <tr>
+                                <td class="align-middle">
+                                    <strong>@item.EstoqueProduto?.Nome</strong>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <span class="badge bg-info text-dark" style="font-size: 1rem;">@item.QuantidadeLiberada</span>
+                                </td>
+                                <td class="text-end align-middle">
+                                    <form asp-action="RemoveProduto" method="post" style="display: inline;">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Deseja remover este produto da campanha?');">
+                                            Remover
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Produtos.Any())
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">Nenhum produto liberado para esta campanha ainda.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

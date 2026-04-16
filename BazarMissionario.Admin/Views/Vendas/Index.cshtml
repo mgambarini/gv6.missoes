@@ -1,0 +1,248 @@
+@model BazarMissionario.Admin.Models.VendaCaixaViewModel
+@{
+    ViewData["Title"] = "Vendas (Caixa)";
+    var estoque = ViewBag.Estoque as IEnumerable<BazarMissionario.Shared.Models.EstoqueProduto> ?? Enumerable.Empty<BazarMissionario.Shared.Models.EstoqueProduto>();
+    var campanhas = ViewBag.Campanhas as IEnumerable<BazarMissionario.Shared.Models.Campanha> ?? Enumerable.Empty<BazarMissionario.Shared.Models.Campanha>();
+    var campanhaProdutos = ViewBag.CampanhaProdutos as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-cart-check me-2"></i>Vendas (Caixa)</h4>
+    <form method="post" asp-action="Limpar">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Limpar carrinho</button>
+    </form>
+</div>
+
+<div class="card mb-3 border-info">
+    <div class="card-body py-2">
+        <form method="post" asp-action="SetCampanha" class="row g-2 align-items-center">
+            @Html.AntiForgeryToken()
+            <div class="col-12 col-sm-auto">
+                <label class="col-form-label fw-bold">Campanha Ativa:</label>
+            </div>
+            <div class="col-12 col-sm">
+                <select name="campanhaId" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="">-- Nenhuma Campanha Selecionada --</option>
+                    @foreach (var c in campanhas)
+                    {
+                        if (Model.CampanhaId == c.Id)
+                        {
+                            <option value="@c.Id" selected>@c.Nome</option>
+                        }
+                        else
+                        {
+                            <option value="@c.Id">@c.Nome</option>
+                        }
+                    }
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger py-2">@TempData["Erro"]</div>
+}
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="fw-semibold mb-2">Venda rápida (0 a 20)</div>
+                <form method="post" asp-action="AtualizarQuantidades">
+                    @Html.AntiForgeryToken()
+                    <div class="table-responsive d-none d-lg-block">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Produto</th>
+                                    <th class="text-end">Venda</th>
+                                    <th class="text-end">Campanha</th>
+                                    <th class="text-center" style="width:120px">Qtd</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in estoque)
+                                {
+                                    var atual = Model.Itens.FirstOrDefault(i => i.EstoqueProdutoId == p.Id)?.Quantidade ?? 0;
+                                    var temNaCampanha = campanhaProdutos.TryGetValue(p.Id, out int liberada);
+                                    var limiteCampanha = Model.CampanhaId.HasValue ? (temNaCampanha ? liberada : 0) : p.Quantidade;
+                                    var limiteVenda = Math.Min(20, Math.Min(p.Quantidade, limiteCampanha));
+                                    <tr>
+                                        <td>
+                                            <div class="fw-semibold">@p.Nome</div>
+                                            <div class="small text-muted">@p.TipoProduto?.Descricao</div>
+                                        </td>
+                                        <td class="text-end">@p.ValorVenda.ToString("C")</td>
+                                        <td class="text-end">
+                                            @if (Model.CampanhaId.HasValue)
+                                            {
+                                                <span class="fw-semibold">@limiteCampanha</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <select class="form-select form-select-sm" name="quantidades[@p.Id]">
+                                                @for (var q = 0; q <= 20; q++)
+                                                {
+                                                    if (q > limiteVenda)
+                                                    {
+                                                        <option value="@q" disabled>@q</option>
+                                                    }
+                                                    else if (q == atual)
+                                                    {
+                                                        <option value="@q" selected>@q</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@q">@q</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-block d-lg-none">
+                        <div class="list-group">
+                            @foreach (var p in estoque)
+                            {
+                                var atual = Model.Itens.FirstOrDefault(i => i.EstoqueProdutoId == p.Id)?.Quantidade ?? 0;
+                                var temNaCampanha = campanhaProdutos.TryGetValue(p.Id, out int liberada);
+                                var limiteCampanha = Model.CampanhaId.HasValue ? (temNaCampanha ? liberada : 0) : p.Quantidade;
+                                var limiteVenda = Math.Min(20, Math.Min(p.Quantidade, limiteCampanha));
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <div class="me-2">
+                                            <div class="fw-semibold">@p.Nome</div>
+                                            <div class="small text-muted">@p.TipoProduto?.Descricao</div>
+                                            <div class="small text-muted">Venda: @p.ValorVenda.ToString("C")</div>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="small">Campanha</div>
+                                            <div class="fw-semibold">@((Model.CampanhaId.HasValue) ? limiteCampanha : 0)</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <select class="form-select form-select-sm" name="quantidades[@p.Id]">
+                                            @for (var q = 0; q <= 20; q++)
+                                            {
+                                                if (q > limiteVenda)
+                                                {
+                                                    <option value="@q" disabled>@q</option>
+                                                }
+                                                else if (q == atual)
+                                                {
+                                                    <option value="@q" selected>@q</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@q">@q</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-none d-lg-flex justify-content-end mt-2">
+                        <button type="submit" class="btn btn-primary btn-sm">Atualizar carrinho</button>
+                    </div>
+                    <div class="d-lg-none position-sticky bottom-0 bg-white pt-2">
+                        <button type="submit" class="btn btn-primary w-100">Atualizar carrinho</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                @if (!Model.Itens.Any())
+                {
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        Carrinho vazio.
+                    </div>
+                }
+                else
+                {
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produto</th>
+                                <th class="text-center">Qtd</th>
+                                <th class="text-end">Unit</th>
+                                <th class="text-end">Total</th>
+                                <th class="text-center" style="width:60px"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Itens)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@item.Produto</div>
+                                        <div class="small text-muted">@item.TipoProduto</div>
+                                    </td>
+                                    <td class="text-center">@item.Quantidade</td>
+                                    <td class="text-end">@item.ValorUnitario.ToString("C")</td>
+                                    <td class="text-end">@item.Total.ToString("C")</td>
+                                    <td class="text-center">
+                                        <form method="post" asp-action="RemoverItem">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="estoqueProdutoId" value="@item.EstoqueProdutoId" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" title="Remover">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <div class="fw-semibold">Total: @Model.Total.ToString("C")</div>
+                <form method="post" asp-action="Finalizar">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success" @(Model.Itens.Any() ? null : "disabled")>
+                        Finalizar e imprimir
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body">
+                <div class="fw-semibold mb-2">Estoque disponível</div>
+                <div class="list-group">
+                    @foreach (var p in estoque)
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="me-2">
+                                <div class="fw-semibold">@p.Nome</div>
+                                <div class="small text-muted">@p.TipoProduto?.Descricao</div>
+                            </div>
+                            <div class="text-end small">
+                                <div>Qtd: <span class="fw-semibold">@p.Quantidade</span></div>
+                                <div>Venda: @p.ValorVenda.ToString("C")</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

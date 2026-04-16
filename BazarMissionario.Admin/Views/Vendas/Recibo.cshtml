@@ -1,0 +1,143 @@
+@model BazarMissionario.Shared.Models.Venda
+@{
+    ViewData["Title"] = $"Recibo #{Model.Id}";
+    var itens = ViewBag.Itens as IEnumerable<BazarMissionario.Shared.Models.VendaItem> ?? Enumerable.Empty<BazarMissionario.Shared.Models.VendaItem>();
+    var prefixo = ViewBag.ReciboPrefixo as string ?? "02";
+    var reciboNumero = $"#{prefixo}-{Model.Id:000}";
+    var titulo1 = ViewBag.ReciboTitulo1 as string ?? "Bazar Missionário";
+    var titulo2 = ViewBag.ReciboTitulo2 as string ?? "";
+    var consumo = ViewBag.ReciboConsumo as string ?? "Consumir no local";
+    var linhas = itens
+        .GroupBy(i => i.ProdutoNome)
+        .Select(g => new { Produto = g.Key, Quantidade = g.Sum(x => x.Quantidade) })
+        .OrderBy(x => x.Produto)
+        .ToList();
+}
+
+<div class="d-print-none d-flex align-items-center justify-content-between mb-3">
+    <div class="fw-semibold">Recibo da venda #@Model.Id</div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" asp-action="Index">Nova venda</a>
+        <button class="btn btn-primary btn-sm" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+</div>
+
+<div class="receipt mx-auto">
+    <div class="ticket-num">@reciboNumero</div>
+    <div class="ticket-date">@Model.DataVenda.ToString("dd/MM/yyyy HH:mm")</div>
+    <div class="ticket-title">@titulo1</div>
+    @if (!string.IsNullOrWhiteSpace(titulo2))
+    {
+        <div class="ticket-title">@titulo2</div>
+    }
+
+    <div class="ticket-sep"></div>
+
+    <div class="ticket-consume">@consumo</div>
+
+    <div class="ticket-sep"></div>
+
+    <div class="ticket-items">
+        @foreach (var l in linhas)
+        {
+            <div class="ticket-item">@l.Quantidade x @l.Produto</div>
+        }
+    </div>
+</div>
+
+<style>
+    .receipt {
+        width: 58mm;
+        padding: 10px 10px 12px;
+        border: 1px dashed rgba(0, 0, 0, 0.25);
+        border-radius: 8px;
+        background: #fff;
+        color: #111;
+        font-family: "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        box-sizing: border-box;
+    }
+
+    .receipt * {
+        box-sizing: border-box;
+    }
+
+    .ticket-num {
+        text-align: center;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        line-height: 1.1;
+    }
+
+    .ticket-date {
+        text-align: center;
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    .ticket-title {
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.15;
+    }
+
+    .ticket-sep {
+        border-top: 1px dashed rgba(0, 0, 0, 0.55);
+        margin: 10px 0;
+    }
+
+    .ticket-consume {
+        text-align: center;
+        font-weight: 800;
+        font-size: 13px;
+    }
+
+    .ticket-items {
+        margin-top: 2px;
+    }
+
+    .ticket-item {
+        text-align: center;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.25;
+        margin: 3px 0;
+    }
+
+    @@media print {
+        @@page {
+            size: 58mm auto;
+            margin: 0;
+        }
+
+        html, body {
+            width: 58mm;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff !important;
+        }
+
+        body {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body * {
+            visibility: hidden;
+        }
+
+        .receipt, .receipt * {
+            visibility: visible;
+        }
+
+        .receipt {
+            position: fixed;
+            left: 0;
+            top: 0;
+            border: none;
+            border-radius: 0;
+            margin: 0;
+            padding: 2mm 2mm 2mm;
+        }
+    }
+ </style>

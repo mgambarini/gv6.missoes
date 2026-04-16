@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" role="img" aria-label="PIBG">
+  <defs>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b84c6"/>
+      <stop offset="1" stop-color="#0a6aa5"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="220" fill="none"/>
+  <g transform="translate(30,20)">
+    <path d="M64 0c10 0 18 8 18 18v48h48c10 0 18 8 18 18s-8 18-18 18H82v48c0 10-8 18-18 18s-18-8-18-18v-48H-2c-10 0-18-8-18-18s8-18 18-18h48V18c0-10 8-18 18-18z" fill="url(#g)"/>
+    <path d="M64 30c6 0 11 5 11 11v25h25c6 0 11 5 11 11s-5 11-11 11H75v25c0 6-5 11-11 11s-11-5-11-11V99H28c-6 0-11-5-11-11s5-11 11-11h25V41c0-6 5-11 11-11z" fill="#0f9ae0" opacity=".35"/>
+  </g>
+  <g transform="translate(230,64)">
+    <text x="0" y="64" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="74" fill="#6b7280">pib</text>
+    <text x="128" y="64" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="74" fill="#9ca3af">goiania</text>
+  </g>
+</svg>

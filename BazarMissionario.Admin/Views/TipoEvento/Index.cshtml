@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Tipo de Evento";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-calendar-event me-2"></i>Tipo de Evento</h4>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-9">
+        <div class="card">
+            <div class="card-body bg-light">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Código</label>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input class="form-control" />
+                            <button class="btn btn-outline-secondary" type="button">?</button>
+                        </div>
+                    </div>
+                    <div class="col-md-7"></div>
+
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Descrição</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input class="form-control" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Data Inclusão</label>
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" />
+                    </div>
+                    <div class="col-md-7"></div>
+
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Ativo?</label>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" checked>
+                            <label class="form-check-label">Ativo</label>
+                        </div>
+                    </div>
+                    <div class="col-md-7"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="d-flex justify-content-end gap-1 mb-3">
+            <button type="button" class="btn btn-outline-secondary btn-sm" title="Primeiro"><i class="bi bi-skip-backward-fill"></i></button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" title="Anterior"><i class="bi bi-caret-left-fill"></i></button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" title="Próximo"><i class="bi bi-caret-right-fill"></i></button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" title="Último"><i class="bi bi-skip-forward-fill"></i></button>
+        </div>
+        <div class="d-grid gap-2">
+            <button type="button" class="btn btn-outline-primary">Adicionar</button>
+            <button type="button" class="btn btn-outline-danger">Excluir</button>
+            <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Sair</a>
+        </div>
+    </div>
+</div>

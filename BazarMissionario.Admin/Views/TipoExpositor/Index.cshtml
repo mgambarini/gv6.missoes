@@ -1,0 +1,72 @@
+@model BazarMissionario.Admin.Models.TipoExpositorItem
+@{
+    ViewData["Title"] = "Tipo de Expositor";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-tags me-2"></i>Tipo de Expositor</h4>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-9">
+        <div class="card">
+            <div class="card-body bg-light">
+                <form method="get" class="row g-3 align-items-center">
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Código</label>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <select class="form-select" name="id" asp-items="ViewBag.Codigos">
+                                <option value="">Novo</option>
+                            </select>
+                            <button class="btn btn-outline-secondary" type="submit">?</button>
+                        </div>
+                    </div>
+                    <div class="col-md-7"></div>
+                </form>
+
+                <hr class="my-3" />
+
+                <form method="post" asp-action="Salvar" class="row g-3 align-items-center">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Id" value="@Model.Id" />
+
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Descrição (Expositor)</label>
+                    </div>
+                    <div class="col-md-10">
+                        <input class="form-control" name="Descricao" value="@Model.Descricao" placeholder="Ex.: Doces, Bolos..." />
+                        <div class="text-danger small">@Html.ValidationMessage("Descricao")</div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label mb-0">Classificação</label>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" name="Classificacao" asp-items="ViewBag.Classificacoes">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <div class="text-danger small">@Html.ValidationMessage("Classificacao")</div>
+                    </div>
+                    <div class="col-md-6"></div>
+
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-outline-primary">Adicionar</button>
+                        <button type="submit" class="btn btn-outline-primary" formaction="@Url.Action("Salvar", "TipoExpositor")">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3">
+        <div class="d-grid gap-2">
+            <form method="post" asp-action="Excluir">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-outline-danger" @(Model.Id == 0 ? "disabled" : null)>Excluir</button>
+            </form>
+            <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">Sair</a>
+        </div>
+    </div>
+</div>

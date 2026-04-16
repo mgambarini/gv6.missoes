@@ -1,0 +1,125 @@
+@model IEnumerable<BazarMissionario.Shared.Models.Expositor>
+@{
+    ViewData["Title"] = "Expositores";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0"><i class="bi bi-people me-2"></i>Expositores</h4>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg me-1"></i>Novo Expositor
+    </a>
+</div>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show py-2" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@Html.Raw(TempData["Sucesso"])
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label form-label-sm">Buscar</label>
+                <input type="text" name="busca" value="@ViewBag.Busca"
+                       class="form-control form-control-sm"
+                       placeholder="Nome, CNPJ/CPF ou responsável..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label form-label-sm">Situação</label>
+                <select name="ativo" class="form-select form-select-sm">
+                    <option value="">Todos</option>
+                    <option value="true" selected="@(ViewBag.Ativo == true)">Ativos</option>
+                    <option value="false" selected="@(ViewBag.Ativo == false)">Inativos</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-secondary btn-sm w-100">
+                    <i class="bi bi-search me-1"></i>Filtrar
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm w-100">Limpar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                Nenhum expositor encontrado.
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover table-sm mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nome</th>
+                        <th>WhatsApp</th>
+                        <th>O que pretende expor</th>
+                        <th class="text-center">Contrib.</th>
+                        <th class="text-center">Situação</th>
+                        <th class="text-center" style="width:130px">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Nome</td>
+                            <td>@(item.WhatsApp ?? "–")</td>
+                            <td>@(item.TipoProduto ?? "–")</td>
+                            <td class="text-center">@((item.PercentualContribuicao?.ToString() ?? "–") + (item.PercentualContribuicao.HasValue ? "%" : ""))</td>
+                            <td class="text-center">
+                                @if (item.Ativo)
+                                {
+                                    <span class="badge bg-success">Ativo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inativo</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <a asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-outline-secondary" title="Detalhes">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="ToggleAtivo" asp-route-id="@item.Id"
+                                          method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="btn @(item.Ativo ? "btn-outline-warning" : "btn-outline-success")"
+                                                title="@(item.Ativo ? "Inativar" : "Ativar")">
+                                            <i class="bi @(item.Ativo ? "bi-toggle-on" : "bi-toggle-off")"></i>
+                                        </button>
+                                    </form>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger" title="Excluir">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    @if (Model.Any())
+    {
+        <div class="card-footer text-muted small py-1 px-3">
+            @Model.Count() expositor(es) encontrado(s)
+        </div>
+    }
+</div>

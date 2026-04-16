@@ -1,0 +1,90 @@
+@model BazarMissionario.Shared.Models.Expositor
+@{
+    ViewData["Title"] = "Detalhes do Expositor";
+}
+
+<div class="d-flex align-items-center mb-3 gap-2">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0"><i class="bi bi-person me-2"></i>Detalhes do Expositor</h4>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <span class="fw-semibold">@Model.Nome</span>
+        @if (Model.Ativo)
+        {
+            <span class="badge bg-success">Ativo</span>
+        }
+        else
+        {
+            <span class="badge bg-secondary">Inativo</span>
+        }
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">WhatsApp</p>
+                <p class="mb-0">@(Model.WhatsApp ?? "–")</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">E-mail</p>
+                <p class="mb-0">
+                    @if (Model.Email != null)
+                    {
+                        <a href="mailto:@Model.Email">@Model.Email</a>
+                    }
+                    else { <span>–</span> }
+                </p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">O que pretende expor</p>
+                <p class="mb-0">@(Model.TipoProduto ?? "–")</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Percentual de contribuição</p>
+                <p class="mb-0">@((Model.PercentualContribuicao?.ToString() ?? "–") + (Model.PercentualContribuicao.HasValue ? "%" : ""))</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">CNPJ / CPF</p>
+                <p class="mb-0"><code>@(Model.CnpjCpf ?? "–")</code></p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Tipo de Expositor</p>
+                <p class="mb-0">@(Model.TipoExpositor?.Descricao ?? "–")</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Responsável</p>
+                <p class="mb-0">@(Model.Responsavel ?? "–")</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Telefone</p>
+                <p class="mb-0">@(Model.Telefone ?? "–")</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted small">Data de Cadastro</p>
+                <p class="mb-0">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+            <div class="col-12">
+                <p class="mb-1 text-muted small">Endereço</p>
+                <p class="mb-0">@(Model.Endereco ?? "–")</p>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.Observacoes))
+            {
+                <div class="col-12">
+                    <p class="mb-1 text-muted small">Observações</p>
+                    <p class="mb-0">@Model.Observacoes</p>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">
+            <i class="bi bi-pencil me-1"></i>Editar
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash me-1"></i>Excluir
+        </a>
+    </div>
+</div>

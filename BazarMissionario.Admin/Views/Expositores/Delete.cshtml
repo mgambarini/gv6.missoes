@@ -1,0 +1,43 @@
+@model BazarMissionario.Shared.Models.Expositor
+@{
+    ViewData["Title"] = "Excluir Expositor";
+}
+
+<div class="d-flex align-items-center mb-3 gap-2">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i>
+    </a>
+    <h4 class="mb-0 text-danger"><i class="bi bi-trash me-2"></i>Excluir Expositor</h4>
+</div>
+
+<div class="card border-danger">
+    <div class="card-body">
+        <div class="alert alert-warning d-flex align-items-center gap-2 py-2">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>Tem certeza que deseja excluir este expositor? Esta ação não pode ser desfeita.</span>
+        </div>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nome</dt>
+            <dd class="col-sm-9">@Model.Nome</dd>
+
+            <dt class="col-sm-3">WhatsApp</dt>
+            <dd class="col-sm-9">@(Model.WhatsApp ?? "–")</dd>
+
+            <dt class="col-sm-3">CNPJ / CPF</dt>
+            <dd class="col-sm-9"><code>@(Model.CnpjCpf ?? "–")</code></dd>
+
+            <dt class="col-sm-3">Cadastrado em</dt>
+            <dd class="col-sm-9">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger btn-sm">
+                <i class="bi bi-trash me-1"></i>Confirmar exclusão
+            </button>
+        </form>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancelar</a>
+    </div>
+</div>
